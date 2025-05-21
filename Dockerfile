@@ -1,4 +1,4 @@
-FROM hpcaitech/pytorch-cuda:2.1.0-12.1.0
+FROM hpcaitech/pytorch-cuda:2.5.1-12.4.1
 
 # metainformation
 LABEL org.opencontainers.image.source = "https://github.com/hpcaitech/Open-Sora"
@@ -15,7 +15,7 @@ RUN pip install flash-attn --no-build-isolation
 RUN pip install -v --disable-pip-version-check --no-cache-dir --no-build-isolation --config-settings "--build-option=--cpp_ext" --config-settings "--build-option=--cuda_ext" git+https://github.com/NVIDIA/apex.git
 
 # install xformers
-RUN pip install xformers --index-url https://download.pytorch.org/whl/cu121
+RUN pip install xformers --index-url https://download.pytorch.org/whl/cu124
 
 # Set the working directory
 WORKDIR /workspace/Open-Sora
